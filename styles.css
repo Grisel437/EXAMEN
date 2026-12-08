@@ -1,0 +1,411 @@
+/* ==========================================================================
+   REGLA DE COLORES 60 - 20 - 10 (MUNICIPALIDAD SAN ISIDRO)
+   - 60% Blanco (#FFFFFF / #F8FAFC) -> Fondos limpios y legibilidad
+   - 20% Rojo-Rosado (#E11D48 / #F43F5E / #FFE4E6) -> Botones de acción (Guardar, Actualizar, Información)
+   - 10% Negro (#0F172A / #1E293B) -> Encabezado, estado del sistema y autoridad
+   ========================================================================== */
+
+:root {
+  --color-white: #ffffff;
+  --color-bg-light: #f8fafc;
+  --color-rose-primary: #e11d48;
+  --color-rose-hover: #be123c;
+  --color-rose-soft: #fff1f2;
+  --color-rose-border: #fecdd3;
+  --color-black: #0f172a;
+  --color-black-soft: #1e293b;
+  --color-gray-text: #475569;
+  --color-border: #e2e8f0;
+  --color-green: #059669;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.06);
+  --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.09);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: var(--color-white);
+  color: var(--color-black);
+  line-height: 1.6;
+}
+
+.container {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* ==========================================================================
+   BARRA DE ESTADO DEL SISTEMA (10% Negro)
+   ========================================================================== */
+.system-status-bar {
+  background-color: #020617;
+  color: #e2e8f0;
+  font-size: 0.82rem;
+  padding: 8px 0;
+  border-bottom: 1px solid #1e293b;
+}
+
+.status-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.status-indicator {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.pulse-dot {
+  width: 9px;
+  height: 9px;
+  background-color: #10b981;
+  border-radius: 50%;
+  display: inline-block;
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.25);
+}
+
+/* ==========================================================================
+   HEADER Y NAVEGACIÓN (10% Negro)
+   ========================================================================== */
+.main-header {
+  background-color: var(--color-black);
+  color: var(--color-white);
+  padding: 16px 0;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: var(--shadow-md);
+}
+
+.header-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.brand-box {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+}
+
+.brand-logo {
+  width: 44px;
+  height: 44px;
+  background-color: var(--color-rose-primary);
+  color: var(--color-white);
+  font-weight: 800;
+  font-size: 1.15rem;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.brand-box h1 {
+  font-size: 1.25rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.brand-accent {
+  color: #fb7185;
+}
+
+.brand-subtitle {
+  font-size: 0.78rem;
+  color: #94a3b8;
+}
+
+.main-nav {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.nav-btn {
+  background: rgba(255, 255, 255, 0.08);
+  color: #e2e8f0;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  padding: 9px 14px;
+  border-radius: 9px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  transition: all 0.2s ease;
+}
+
+.nav-btn:hover {
+  background: rgba(255, 255, 255, 0.16);
+  color: var(--color-white);
+}
+
+.nav-btn.active {
+  background-color: var(--color-rose-primary);
+  border-color: var(--color-rose-primary);
+  color: var(--color-white);
+}
+
+.nav-step {
+  background: rgba(0, 0, 0, 0.28);
+  padding: 1px 7px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+}
+
+.nav-help-btn {
+  background: transparent;
+  color: #cbd5e1;
+  border: 1px solid #475569;
+  padding: 9px 12px;
+  border-radius: 9px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.nav-help-btn:hover {
+  border-color: var(--color-white);
+  color: var(--color-white);
+}
+
+/* ==========================================================================
+   BOTONES ROJO-ROSADO (20% Color de Decisión e Interacción)
+   ========================================================================== */
+.btn-primary,
+.btn-primary-sm {
+  background-color: var(--color-rose-primary);
+  color: var(--color-white);
+  border: none;
+  border-radius: 10px;
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.btn-primary {
+  padding: 12px 22px;
+  font-size: 0.95rem;
+}
+
+.btn-primary-sm {
+  padding: 8px 14px;
+  font-size: 0.84rem;
+}
+
+.btn-lg {
+  padding: 14px 28px;
+  font-size: 1rem;
+}
+
+.btn-primary:hover,
+.btn-primary-sm:hover {
+  background-color: var(--color-rose-hover);
+  transform: translateY(-1px);
+}
+
+.btn-outline-dark {
+  background-color: var(--color-white);
+  color: var(--color-black);
+  border: 2px solid var(--color-black);
+  padding: 10px 18px;
+  border-radius: 10px;
+  font-weight: 700;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-outline-dark:hover {
+  background-color: var(--color-black);
+  color: var(--color-white);
+}
+
+.btn-secondary-sm {
+  background-color: var(--color-rose-soft);
+  color: var(--color-rose-primary);
+  border: 1px solid var(--color-rose-border);
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-weight: 700;
+  font-size: 0.84rem;
+  cursor: pointer;
+}
+
+.btn-secondary-sm:hover {
+  background-color: var(--color-rose-primary);
+  color: var(--color-white);
+}
+
+/* ==========================================================================
+   CONTROL DE PANTALLAS
+   ========================================================================== */
+.main-wrapper {
+  padding-top: 32px;
+  padding-bottom: 60px;
+}
+
+.screen-section {
+  display: none;
+  animation: fadeIn 0.25s ease;
+}
+
+.screen-section.active-screen {
+  display: block;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.section-block {
+  margin-bottom: 48px;
+}
+
+.section-tag {
+  display: inline-block;
+  background-color: var(--color-rose-soft);
+  color: var(--color-rose-primary);
+  font-weight: 700;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 4px 12px;
+  border-radius: 999px;
+  margin-bottom: 8px;
+}
+
+.section-header {
+  margin-bottom: 24px;
+}
+
+.section-header h3,
+.section-header-flex h2 {
+  font-size: 1.65rem;
+  font-weight: 800;
+  color: var(--color-black);
+  margin-bottom: 6px;
+}
+
+.section-header p,
+.section-header-flex p {
+  color: var(--color-gray-text);
+  font-size: 0.96rem;
+}
+
+.section-header-flex {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+/* ==========================================================================
+   HERO BANNER (60% Blanco + Contraste)
+   ========================================================================== */
+.hero-banner {
+  background-color: var(--color-bg-light);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: 32px;
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 28px;
+  align-items: center;
+  margin-bottom: 44px;
+}
+
+.authority-badge {
+  display: inline-block;
+  background-color: var(--color-black);
+  color: var(--color-white);
+  font-size: 0.76rem;
+  font-weight: 700;
+  padding: 5px 12px;
+  border-radius: 6px;
+  margin-bottom: 14px;
+}
+
+.hero-content h2 {
+  font-size: 2rem;
+  font-weight: 800;
+  line-height: 1.2;
+  margin-bottom: 14px;
+}
+
+.hero-content p {
+  color: var(--color-gray-text);
+  margin-bottom: 22px;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.hero-image-box {
+  position: relative;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+}
+
+.hero-image-box img {
+  width: 100%;
+  height: 270px;
+  object-fit: cover;
+  display: block;
+}
+
+.img-caption {
+  position: absolute;
+  bottom: 10px;
+  left: 10px;
+  background: rgba(15, 23, 42, 0.85);
+  color: var(--color-white);
+  font-size: 0.76rem;
+  padding: 4px 10px;
+  border-radius: 6px;
+}
+
+/* ==========================================================================
+   TARJETAS DE PARQUES Y CANCHAS
+   ========================================================================== */
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 24px;
+}
+
+.space-card {
+  background-color: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
